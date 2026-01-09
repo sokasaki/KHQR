@@ -1,0 +1,5 @@
+flask
+qrcode
+requests
+urllib3
+bakong_khqr

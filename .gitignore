@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Compiled files
+*.so
+
+# Static asset cache
+static/asset/cache/
+
+# Ignore test coverage reports
+htmlcov/
+.coverage
+.coverage.*
+.cache
+
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore pip wheel files
+*.whl
+
+dist/
+build/
+.eggs/
+*.egg-info/
+
+# Ignore temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Ignore database files
+*.sqlite3
+*.db
+
+# Ignore node modules (if any)
+node_modules/

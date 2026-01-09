@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | KHQR Store</title>
+    <style>
+        :root {
+            --khqr-red: #e11d27;
+            --bg-gray: #f8f9fa;
+            --text-main: #2d3436;
+            --text-secondary: #636e72;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-gray);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        .cart-container {
+            background-color: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        /* Top Header Area */
+        .cart-header {
+            padding: 30px 25px 10px;
+            text-align: center;
+        }
+
+        .cart-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        /* Product Card Styling */
+        .product-box {
+            padding: 25px;
+        }
+
+        .product-image-container {
+            background: #f1f2f6;
+            border-radius: 20px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .product-image-container img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        .product-details {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        /* Order Summary Styling */
+        .order-summary {
+            background: #fffafa;
+            border-top: 1px solid #eee;
+            padding: 25px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .price-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--khqr-red);
+        }
+
+        .currency-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        /* The KHQR Inspired Button */
+        .buy-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--khqr-red);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 6px 15px rgba(225, 29, 39, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .buy-btn:hover {
+            background-color: #c4121a;
+            transform: translateY(-2px);
+        }
+
+        .buy-btn:active {
+            transform: translateY(0);
+        }
+
+        .secure-text {
+            display: block;
+            text-align: center;
+            font-size: 12px;
+            color: #b2bec3;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>Review Order</h1>
+        </div>
+
+        <div class="product-box">
+            <div class="product-image-container">
+                <img src="/static/milk-tea.png" alt="Product Image">
+            </div>
+            
+            <div class="product-details">
+                <div class="product-name">Premium Wireless Headphones</div>
+                <div class="product-description">High-quality sound with noise cancellation, perfect for long listening sessions.</div>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <div class="price-row">
+                <span class="price-label">Total Amount</span>
+                <div class="product-price">100<span class="currency-label">KHR</span></div>
+            </div>
+
+            <form action="/checkout" method="post">
+                <input type="hidden" value="100" name="price">
+                <button type="submit" class="buy-btn">
+                    Pay with KHQR
+                </button>
+            </form>
+            
+            <span class="secure-text">🔒 SECURE CHECKOUT</span>
+        </div>
+    </div>
+
+</body>
+</html>

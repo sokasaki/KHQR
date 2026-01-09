@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHQR Payment</title>
+    <style>
+        :root {
+            --khqr-red: #e11d27;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Main Card Container */
+        .khqr-card {
+            background: white;
+            width: 360px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header with the specific slanted cut */
+        .header {
+            background-color: var(--khqr-red);
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 0 40px 40px;
+            border-color: transparent transparent transparent var(--khqr-red);
+            transform: rotate(90deg);
+        }
+
+        .khqr-logo-text {
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* Merchant Information Section */
+        .merchant-info {
+            padding: 30px 25px 20px;
+            text-align: left;
+        }
+
+        .merchant-name {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .amount-display {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .currency {
+            font-size: 18px;
+            font-weight: normal;
+            margin-left: 5px;
+        }
+
+        /* Dashed Divider */
+        .divider {
+            border: none;
+            border-top: 2px dashed #ddd;
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .qr-wrapper {
+            position: relative;
+            padding: 10px;
+        }
+
+        .qr-wrapper img {
+            width: 260px;
+            height: 260px;
+            display: block;
+        }
+
+        /* The black center logo */
+        .qr-center-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid white;
+        }
+
+        .qr-center-logo span {
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Status Text */
+        .status-container {
+            padding-bottom: 30px;
+            text-align: center;
+        }
+
+        #status-text {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .success {
+            color: #28a745 !important;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            display: block;
+            width: 80%;
+            margin: 0 auto 20px;
+            background: #eee;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #666;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="khqr-card">
+        <div class="header">
+            <div class="khqr-logo-text">KHQR</div>
+        </div>
+
+        <div class="merchant-info">
+            <div class="merchant-name">NOL PISETH</div>
+            <div class="amount-display">{{ amount }} <span class="currency">{{ currency }}</span></div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="qr-section">
+            <div class="qr-wrapper">
+                <img src="{{ url_for('static', filename='qrcode.png') }}" alt="QR Code">
+                <div class="qr-center-logo">
+                    <span><img src="{{ url_for('static',filename='asset/images.png') }}" alt="" style="width: 46PX;height: 10%;border-radius: 50%;"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-container">
+            <div id="status-text">Waiting for payment...</div>
+        </div>
+
+        <button onclick="window.location.href='/'" class="cancel-btn">
+            Cancel
+        </button>
+
+        <p style="text-align: center; font-size: 10px; color: #ccc;">MD5: {{ md5 }}</p>
+    </div>
+
+    <script>
+        const md5Value = "{{ md5 }}";
+        const statusElement = document.getElementById('status-text');
+
+        async function checkPayment() {
+            try {
+                const response = await fetch('/check-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ md5: md5Value })
+                });
+
+                const result = await response.json();
+
+                // Bakong SIT API returns responseCode 0 for successful payment
+                if (result.responseCode === 0 || result.responseCode === "0") {
+                    statusElement.innerText = "Payment Successful!";
+                    statusElement.classList.add('success');
+
+                    setTimeout(() => {
+                        window.location.href = "/success";
+                    }, 2000);
+                    return true;
+                }
+            } catch (error) {
+                console.error("Polling error:", error);
+            }
+            return false;
+        }
+
+        // Check every 3 seconds
+        const pollInterval = setInterval(async () => {
+            const isPaid = await checkPayment();
+            if (isPaid) clearInterval(pollInterval);
+        }, 3000);
+    </script>
+</body>
+
+</html>
